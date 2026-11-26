@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting… — DJ Ne-Hot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 id="m">Connecting to PodForge…</h1>
+  <p class="muted" id="d">This page hands Instagram's answer to the PodForge app on this computer.</p>
+</main>
+<script>
+  // Instagram sends the login answer here (it only accepts https addresses); pass it on to PodForge on localhost.
+  var q = location.search;
+  if (q && q.length > 1) {
+    location.replace("http://localhost:8767/callback/" + q);
+  } else {
+    document.getElementById("m").textContent = "No answer from Instagram.";
+    document.getElementById("d").textContent = "Close this tab and press Log in with Instagram in PodForge again.";
+  }
+</script>
+</body>
+</html>
